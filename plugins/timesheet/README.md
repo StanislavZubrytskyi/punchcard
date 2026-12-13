@@ -1,4 +1,4 @@
-# Timesheet
+# Zubrytskyi Timesheet
 
 A Claude Code mod that counts your working time per project across all your Claude Code sessions, and turns it into a client report or a CSV.
 
@@ -18,17 +18,17 @@ A Claude Code mod that counts your working time per project across all your Clau
 ## Install
 
 ```
-/plugin install timesheet --marketplace StanislavZubrytskyi/claude-timesheet
+/plugin install zubrytskyi-timesheet --marketplace StanislavZubrytskyi/claude-timesheet
 ```
 
 From the terminal the CLI adds the marketplace automatically and installs at user scope by default; inside a session Claude Code walks you through the same steps. All settings have defaults, so you can accept them as they are.
 
 Start a new session after installing: the mod loads when a session starts.
 
-To change settings later, open `/plugin`, pick timesheet and choose configure, or run:
+To change settings later, open `/plugin`, pick zubrytskyi-timesheet and choose configure, or run:
 
 ```
-claude plugin configure timesheet@claude-timesheet
+claude plugin configure zubrytskyi-timesheet@claude-timesheet
 ```
 
 ## Settings
@@ -83,11 +83,28 @@ Rounding always goes up to the next step, and units under one minute are not bil
 - A tool, `timesheet_project`, that Claude calls to set the project (when the folder name does not match the client) and the current task title for the report. If you set the project yourself with `/hours project`, the tool changes nothing.
 - If an optional workflow integration is installed (tool `mcp__workflow__workflow_set`), the mod reads task names from it. Nothing depends on it.
 
+## What it runs, reads and writes
+
+**Hooks it uses.** `session.start`, `session.end`, `prompt.submit`, `turn.start`, `turn.complete` (to count working time); `command.run` for `/hours`; `prompt.compose`, which adds the short "time tracking" section to the system prompt; `tool.call`, which watches its own tool `timesheet_project` and, if installed, the optional workflow integration tool `mcp__workflow__workflow_set` (it reads the task, stage and summary from that call to tag time); and `ui.render` for the pane and the `/hours` cards. It adds one tool, `timesheet_project`, and one command, `/hours`.
+
+**Programs it runs.** Only to open a report or CSV it has just written, in your default app: `open` (macOS), `xdg-open` (Linux, WSL) or `cmd /c start` (Windows). The program names are fixed in the code; the only argument is the path of the file. On macOS, when the language is set to auto and no locale variable is set, it also runs `defaults read -g AppleLanguages` (and `AppleLocale` as a fallback) to learn your interface language. Nothing else is run.
+
+**Environment variables it reads.** `HOME` / `USERPROFILE` (to expand `~` in the data folder and to show paths as `~/...`), `LC_ALL`, `LC_MESSAGES`, `LANG` (the language when set to auto), `TMPDIR`, `TEMP`, `TMP` (to skip scratch sessions in temporary folders). It reads no secrets, tokens or credentials.
+
+**What it reads.** Its own files in the data folder, and the working folder and the first line of the first prompt of each session (the folder name is the default project name; the first line is the raw task title). Nothing else on your machine.
+
+**What it writes.** Only inside the data folder (default `~/Documents/Timesheet`):
+- `data/sessions/<session id>.json`: one file per session (time spans, project, task title); written through a temporary `.tmp` file that is then renamed (the `rename` call in `hooks/store.ts` is the host file API `$.fs.rename`);
+- `data/titles.json`: the rewritten task titles;
+- reports and CSV from `/hours report` and `/hours csv`: `<data folder>/<sanitized name>.html` or `.csv`. The folder is fixed by the setting, the name is built from the period and the project and has path separators and special characters replaced. Reports are static HTML (inline styles, no scripts); CSV is plain text, with cells that start with `=`, `+`, `-` or `@` quoted so a spreadsheet does not read them as formulas.
+
+**What leaves your machine.** Nothing, except the optional title rewriting: the first line of the first prompt of a session (up to 600 characters) is sent to Claude Haiku through `$.model.complete`, with your own Claude account, once per session. Turn it off with "Rewrite task titles". The output of `/hours` goes into the current conversation like any command output, so Claude sees it. The mod makes no network requests of its own.
+
 ## Privacy
 
 All data stays on your machine, in the data folder you choose. Nothing is sent anywhere by this mod.
 
-The one exception is the optional task-title rewriting: the first prompt of a session is sent to Claude Haiku through your own Claude account to produce a short title. This happens once per session, and again when you run `/hours` for up to 20 sessions that are still waiting for a title. It spends a few tokens each time. Sessions in temporary folders are skipped. Turn it off with the "Rewrite task titles" setting and titles are taken from the session as it is.
+The one exception is the optional task-title rewriting: the first line of the first prompt of a session (at most 600 characters) is sent to Claude Haiku through your own Claude account to produce a short title. This happens once per session, and again when you run `/hours` for up to 20 sessions that are still waiting for a title. It spends a few tokens each time. Sessions in temporary folders are skipped. Turn it off with the "Rewrite task titles" setting and titles are taken from the session as it is.
 
 If the data folder is under `~/Documents` and iCloud "Desktop & Documents" sync is on, macOS will sync the data to iCloud. If you do not want that, set the data folder to another location.
 

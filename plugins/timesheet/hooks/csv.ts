@@ -20,5 +20,5 @@ export function toCsv(c: Computed, lang: Lang): string {
     [s.day, s.project, s.task, s.stage, s.kind, clock(s.start), clock(s.end), ((s.end - s.start) / MIN).toFixed(2), s.sessionId].map(q).join(','),
   )
 
-  return `﻿${[list(lang, 'csvHeader').map(q).join(','), ...rows].join('\n')}\n`
+  return `\uFEFF${[list(lang, 'csvHeader').map(q).join(','), ...rows].join('\n')}\n`
 }

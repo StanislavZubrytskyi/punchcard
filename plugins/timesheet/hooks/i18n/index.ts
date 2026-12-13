@@ -29,8 +29,6 @@ export type ListKey = KeysOf<readonly string[]>
 const fill = (s: string, p: Params | undefined) =>
   p === undefined ? s : s.replace(/\{(\w+)\}/g, (all, k: string) => (p[k] !== undefined ? String(p[k]) : all))
 
-const g = globalThis as { Intl?: typeof Intl }
-
 /** Plural rules without Intl (a runtime without ICU): the integer rules of the 10 languages. */
 function pluralFallback(lang: Lang, n: number): PluralCategory {
   const a = Math.abs(n)
@@ -61,9 +59,9 @@ function pluralFallback(lang: Lang, n: number): PluralCategory {
 
 const pluralRules = new Map<Lang, Intl.PluralRules>()
 export function pluralCategory(lang: Lang, n: number): PluralCategory {
-  if (g.Intl?.PluralRules === undefined) return pluralFallback(lang, n)
+  if (typeof Intl === 'undefined' || typeof Intl.PluralRules === 'undefined') return pluralFallback(lang, n)
   let r = pluralRules.get(lang)
-  if (r === undefined) pluralRules.set(lang, (r = new g.Intl.PluralRules(lang)))
+  if (r === undefined) pluralRules.set(lang, (r = new Intl.PluralRules(lang)))
 
   return r.select(n) as PluralCategory
 }
@@ -88,8 +86,8 @@ const HOUR = 60 * MIN
 const COMMA: readonly Lang[] = ['uk', 'ru', 'de', 'fr', 'es', 'pt-BR', 'pl']
 
 function decimalOf(lang: Lang, v: number, minDigits: number): string {
-  if (g.Intl?.NumberFormat !== undefined) {
-    return new g.Intl.NumberFormat(lang, { minimumFractionDigits: minDigits, maximumFractionDigits: 2, useGrouping: false }).format(v)
+  if (typeof Intl !== 'undefined' && typeof Intl.NumberFormat !== 'undefined') {
+    return new Intl.NumberFormat(lang, { minimumFractionDigits: minDigits, maximumFractionDigits: 2, useGrouping: false }).format(v)
   }
   const r = Math.round(v * 100) / 100
   let s = String(r)

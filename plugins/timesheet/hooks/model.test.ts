@@ -129,7 +129,7 @@ test('CSV minutes add up to the work time of compute()', async () => {
     DAY,
     NOW,
   )
-  const csv = toCsv(c, 'uk').replace(/^﻿/, '')
+  const csv = toCsv(c, 'uk').replace(/^\uFEFF/, '')
   const lines = csv.trim().split('\n')
   expect(lines[0]).toContain('хвилини')
   expect(lines).toHaveLength(c.segments.length + 1)

@@ -54,6 +54,11 @@ const splitArgs = (words: string[], now: number, lang: Lang): { period: Period; 
   return { period: period ?? (parsePeriod('', now, lang) as Period), rest }
 }
 
+/**
+ * Everything this command writes goes to `<data folder>/<safeName(...)>.html` or `.csv`: the data folder is a fixed
+ * directory from the settings, the file name is sanitized by safeName (no separators, no leading dots, 80 chars at most).
+ * The files are static reports (HTML with inline styles, no scripts) and plain CSV.
+ */
 /** A project name as a file name: no path separators or reserved characters, no leading dots or "..", at most 80 characters. */
 export function safeName(name: string): string {
   const s = name
@@ -66,15 +71,19 @@ export function safeName(name: string): string {
   return cut === '' ? 'project' : cut
 }
 
-/** The command that opens a file in its app on this system. */
-const openArgv = (platform: string | undefined, path: string): string[] =>
-  platform === 'windows' ? ['cmd', '/c', 'start', '', path] : platform === 'linux' || platform === 'wsl' ? ['xdg-open', path] : ['open', path]
-
-/** Opens a file in its app; false when that did not work. */
+/**
+ * Opens a file in its default app; false when that did not work. The program names are fixed
+ * literals per platform (open / xdg-open / cmd start); the only variable part is the path of
+ * a file this mod just wrote: <data folder>/<sanitized name>.html (or .csv).
+ */
 async function openFile($: any, path: string): Promise<boolean> {
   try {
     const info = (await $.session.info().catch(() => undefined)) as { platform?: string } | undefined
-    const r = (await $.process.run(openArgv(info?.platform, path))) as { exitCode: number }
+    const platform = info?.platform
+    let r: { exitCode: number }
+    if (platform === 'windows') r = (await $.process.run(['cmd', '/c', 'start', '', path])) as { exitCode: number }
+    else if (platform === 'linux' || platform === 'wsl') r = (await $.process.run(['xdg-open', path])) as { exitCode: number }
+    else r = (await $.process.run(['open', path])) as { exitCode: number }
 
     return r.exitCode === 0
   } catch {
@@ -171,8 +180,8 @@ export async function hoursCommand($: any, st: St, args: string): Promise<ChatAn
 
 // ---- answers kept with the conversation -------------------------------------
 
-/** 'timesheet' is PLUGIN (session.ts): the engine reads state references as literals in the file that uses them. */
-const ANSWERS = { plugin: 'timesheet', key: 'answers' } as const
+/** 'zubrytskyi-timesheet' is PLUGIN (session.ts): the engine reads state references as literals in the file that uses them. */
+const ANSWERS = { plugin: 'zubrytskyi-timesheet', key: 'answers' } as const
 const KEEP = 40
 const MAX_CHARS = 90_000
 

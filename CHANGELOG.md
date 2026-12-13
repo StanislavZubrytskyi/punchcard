@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- The plugin is renamed `zubrytskyi-timesheet` (install: `/plugin install zubrytskyi-timesheet --marketplace StanislavZubrytskyi/claude-timesheet`). The tool is still `timesheet_project` and the command is still `/hours`; the data folder is unchanged, so existing session data keeps working.
+- Removed the unrecognized `network` field from plugin.json.
+- README: new section "What it runs, reads and writes" (hooks, programs run, environment variables read, files written, what leaves the machine).
+- Opening a report uses a fixed program per platform (`open`, `xdg-open`, `cmd /c start`).
+- No invisible characters in the source (the CSV byte-order mark is written as `\uFEFF`); plain `Intl` use instead of a `globalThis` lookup.
+- Screenshots and icon re-exported without metadata chunks.
+
 ## 1.0.1
 
 - Report dates no longer wrap onto two lines (client report and overview).

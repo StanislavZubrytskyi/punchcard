@@ -22,8 +22,8 @@ import { renderPane } from './ui/pane'
 // Wiring only: which event runs what. The work is in session.ts (time tracking),
 // commands.ts (/hours), titles.ts, ui/* and the reports; texts in i18n/.
 
-/** The stored /hours answers. The engine reads state references statically: 'timesheet' is PLUGIN (session.ts) written as a literal. */
-const ANSWERS = { plugin: 'timesheet', key: 'answers' } as const
+/** The stored /hours answers. The engine reads state references statically: 'zubrytskyi-timesheet' is PLUGIN (session.ts) written as a literal. */
+const ANSWERS = { plugin: 'zubrytskyi-timesheet', key: 'answers' } as const
 
 export const register: Register = (on, options) => {
   const st = newState(options)
@@ -129,6 +129,6 @@ export const register: Register = (on, options) => {
     return out
   }).catch(($, e, next) => next(e))
 
-  // 'timesheet' is PANE (= PLUGIN, session.ts), written as a literal so the engine can list the matcher
-  on('ui.render', { component: 'Pane', requestId: 'timesheet' }, async ($, e) => renderPane($, e, st))
+  // 'zubrytskyi-timesheet' is PANE (= PLUGIN, session.ts), written as a literal so the engine can list the matcher
+  on('ui.render', { component: 'Pane', requestId: 'zubrytskyi-timesheet' }, async ($, e) => renderPane($, e, st))
 }

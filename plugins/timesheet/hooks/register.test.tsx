@@ -11,12 +11,12 @@ let HOME = BASE
 let ROOT = `${HOME}/Documents/Timesheet`
 let cur: Env
 const WF = 'mcp__workflow__workflow_set'
-const PROJ = 'mcp__timesheet__timesheet_project'
+const PROJ = 'mcp__zubrytskyi-timesheet__timesheet_project'
 const T0 = new Date(2026, 11, 10, 12, 0).getTime()
 const PANE = {
-  plugin: 'timesheet',
+  plugin: 'zubrytskyi-timesheet',
   component: 'Pane',
-  requestId: 'timesheet',
+  requestId: 'zubrytskyi-timesheet',
   props: { title: 'Час', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
 } as const
 
@@ -210,7 +210,7 @@ test('the pane is not opened at session start, only by /hours; status line is on
   expect(env.panes).toEqual([])
   expect(JSON.stringify(env.statuses)).toContain('⏱')
   const out = await $.command.run({ command: 'hours' })
-  expect(env.panes).toEqual(['timesheet'])
+  expect(env.panes).toEqual(['zubrytskyi-timesheet'])
   expect(JSON.stringify(out)).toContain('сьогодні')
 })
 
@@ -331,7 +331,7 @@ test('a crash inside timesheet never blocks the prompt, the tool call or the com
 // ---- /hours answers in the chat: markdown text and the desktop card ----------------------------
 
 const row = (args: string, text: string, isErrored = false) =>
-  ({ plugin: 'timesheet', component: 'CommandOutput', requestId: `r-${args}`, props: { command: 'hours', args, text, isErrored } }) as const
+  ({ plugin: 'zubrytskyi-timesheet', component: 'CommandOutput', requestId: `r-${args}`, props: { command: 'hours', args, text, isErrored } }) as const
 const textsOf = async (ui: any) => (await ui.findAll({ type: 'Text' })).map((n: any) => String(n.text ?? n.props?.children ?? '')).join('\n')
 const run = async ($: any, args: string) => (await $.command.run({ command: 'hours', args })) as { text: string }
 const engineRow = (on: any) =>

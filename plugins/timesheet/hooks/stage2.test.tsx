@@ -59,11 +59,11 @@ const seedOthers = (home: string): Seeded => ({
   [`${home}/Documents/Timesheet/data/sessions/S3.json`]: other('S3', 'Parallel', T0 + 5 * 60_000, 20),
 })
 
-const PROJ = 'mcp__timesheet__timesheet_project'
-const PANE = { plugin: 'timesheet', component: 'Pane', requestId: 'timesheet', props: { title: 'Time', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} } } as const
+const PROJ = 'mcp__zubrytskyi-timesheet__timesheet_project'
+const PANE = { plugin: 'zubrytskyi-timesheet', component: 'Pane', requestId: 'zubrytskyi-timesheet', props: { title: 'Time', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} } } as const
 const WIDGET = { ...PANE, props: { ...PANE.props, placement: 'widget' } } as const
 const row = (args: string, text: string, isErrored = false) =>
-  ({ plugin: 'timesheet', component: 'CommandOutput', requestId: `r-${args}`, props: { command: 'hours', args, text, isErrored } }) as const
+  ({ plugin: 'zubrytskyi-timesheet', component: 'CommandOutput', requestId: `r-${args}`, props: { command: 'hours', args, text, isErrored } }) as const
 
 const textsOf = async (ui: any) => (await ui.findAll({ type: 'Text' })).map((x: any) => String(x.text ?? x.props?.children ?? '')).join('\n')
 const svgsOf = async (ui: any) => (await ui.findAll({ type: 'Svg' })).map((x: any) => String(x.props.source)).join('\n')
