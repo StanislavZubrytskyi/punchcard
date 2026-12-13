@@ -1,0 +1,14 @@
+{
+  "name": "claude-timesheet",
+  "owner": {
+    "name": "Stanislav Zubrytskyi"
+  },
+  "description": "Claude Code mods by Stanislav Zubrytskyi. Timesheet counts working time per project and produces client reports and CSV.",
+  "plugins": [
+    {
+      "name": "timesheet",
+      "source": "./plugins/timesheet",
+      "description": "Tracks your working time per project across all Claude Code sessions: a pane, a status line, /hours, a client report and CSV."
+    }
+  ]
+}

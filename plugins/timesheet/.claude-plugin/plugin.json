@@ -1,0 +1,82 @@
+{
+  "name": "timesheet",
+  "version": "1.0.0",
+  "description": "Tracks your working time per project across all Claude Code sessions: a pane, a status line, /hours, a client report and CSV.",
+  "author": {
+    "name": "Stanislav Zubrytskyi"
+  },
+  "homepage": "https://github.com/StanislavZubrytskyi/claude-timesheet",
+  "repository": "https://github.com/StanislavZubrytskyi/claude-timesheet",
+  "license": "MIT",
+  "keywords": [
+    "timesheet",
+    "time-tracking",
+    "hours",
+    "billing",
+    "report",
+    "csv"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "Auto follows your system, English otherwise",
+      "default": "auto",
+      "options": [
+        "auto",
+        "en",
+        "uk",
+        "ru",
+        "de",
+        "fr",
+        "es",
+        "pt-BR",
+        "pl",
+        "ja",
+        "zh-CN"
+      ]
+    },
+    "brand": {
+      "type": "string",
+      "title": "Your name or company",
+      "description": "Shown in the client report header",
+      "default": ""
+    },
+    "dataDir": {
+      "type": "string",
+      "title": "Data folder",
+      "description": "Where sessions, reports and CSV are kept",
+      "default": "~/Documents/Timesheet"
+    },
+    "roundingStep": {
+      "type": "string",
+      "title": "Rounding step",
+      "description": "Minutes; applied to billable time",
+      "default": "15",
+      "options": [
+        "0",
+        "5",
+        "15",
+        "30"
+      ]
+    },
+    "roundingPer": {
+      "type": "string",
+      "title": "Round per",
+      "description": "Each project per day, or each task per day",
+      "default": "project-day",
+      "options": [
+        "project-day",
+        "task-day"
+      ]
+    },
+    "rewriteTitles": {
+      "type": "boolean",
+      "title": "Rewrite task titles",
+      "description": "Uses Claude Haiku once per session (spends a few tokens)",
+      "default": true
+    }
+  }
+}
