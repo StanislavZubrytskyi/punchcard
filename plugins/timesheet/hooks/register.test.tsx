@@ -20,7 +20,7 @@ const PANE = {
   props: { title: 'Час', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
 } as const
 
-type Env = { files: Map<string, string>; log: string[]; opened: string[]; statuses: (string | undefined)[]; panes: string[]; running: { v: boolean }; clock: ReturnType<typeof mock.clock> }
+type Env = { files: Map<string, string>; log: string[]; opened: string[]; statuses: (string | undefined)[]; panes: string[]; running: { v: boolean }; surfaces: { v: string[] }; clock: ReturnType<typeof mock.clock> }
 
 function stub(on: any, o: { id?: string; cwd?: string; home?: string } = {}): Env {
   HOME = o.home ?? `${BASE}/${Date.now()}-${n++}`
@@ -32,6 +32,7 @@ function stub(on: any, o: { id?: string; cwd?: string; home?: string } = {}): En
   const statuses: (string | undefined)[] = []
   const panes: string[] = []
   const running = { v: false }
+  const surfaces = { v: ['desktop'] as string[] }
   const fail = { v: false }
   const clock = mock.clock(on, { now: T0 })
   mock.env(on, { HOME })
@@ -44,6 +45,7 @@ function stub(on: any, o: { id?: string; cwd?: string; home?: string } = {}): En
 
     return { value: o.id ?? 'S1' }
   })
+  on('session.surfaces', () => ({ value: surfaces.v }))
   on('session.cwd', () => ({ value: o.cwd ?? '/home/user/projects/acme' }))
   on('session.info', () => ({ value: { transcriptPath: '', state: { status: 'busy' } } }))
   on('agent.list', () => ({ value: running.v ? [{ id: 'a1', kind: 'local_agent', status: 'running' }] : [] }))
@@ -72,7 +74,7 @@ function stub(on: any, o: { id?: string; cwd?: string; home?: string } = {}): En
   // The workflow mod serves its own tool; here a stub answers in its place.
   on('tool.call', { tool: WF }, () => ({ result: 'ok' }))
 
-  const out = { files: env0.files, log, opened, statuses, panes, running, fail, clock } as unknown as Env
+  const out = { files: env0.files, log, opened, statuses, panes, running, surfaces, fail, clock } as unknown as Env
   cur = out
 
   return out
@@ -500,4 +502,77 @@ test('long names are cut by characters and projects under a minute are hidden ev
   expect(names.length).toBe(1)
   expect(names[0].length).toBeLessThan(60)
   await ui.unmount()
+})
+
+// ---- sessions that never drew on a surface are not work ---------------------------------------
+
+const hoursCsv = async ($: any) => {
+  await run($, 'export')
+
+  return (cur.files.get(`${ROOT}/2026-12.csv`) ?? '') as string
+}
+
+test('drawn: a session with no surfaces stays drawn:false and is left out of /hours totals and CSV', UK, async ($: any, on: any) => {
+  const env = stub(on)
+  env.surfaces.v = []
+  engineRow(on)
+  await workedDay($, env)
+  expect((await fileOf($, env)).drawn).toBe(false)
+  const { text } = await run($, '')
+  expect(text).not.toContain('acme')
+  expect(text).not.toContain('42\u00a0хв')
+  expect(await hoursCsv($)).not.toContain('acme')
+})
+
+test('drawn: surfaces empty at start, a client attaches later: drawn:true and counted', UK, async ($: any, on: any) => {
+  const env = stub(on)
+  env.surfaces.v = []
+  engineRow(on)
+  await start($)
+  expect((await fileOf($, env)).drawn).toBe(false)
+  env.surfaces.v = ['desktop']
+  await submit($)
+  expect((await fileOf($, env)).drawn).toBe(true)
+  await env.clock.advance(42 * 60_000)
+  await complete($)
+  env.surfaces.v = []
+  await env.clock.advance(60_000)
+  await complete($)
+  expect((await fileOf($, env)).drawn).toBe(true)
+  expect((await run($, '')).text).toContain('acme')
+  expect(await hoursCsv($)).toContain('acme')
+})
+
+test('drawn: an old file without the field is still counted', UK, async ($: any, on: any) => {
+  const env = stub(on)
+  engineRow(on)
+  const old: SessionFile = { v: 1, sessionId: 'OLD', cwd: '/c', project: 'Старий', projectSource: 'user', spans: [{ start: T0 - 3_600_000, end: T0 - 1_800_000, kind: 'turn' }], open: null }
+  env.files.set(sessionPath(ROOT, 'OLD'), JSON.stringify(old))
+  const gone: SessionFile = { ...old, sessionId: 'GONE', project: 'Безвікна', drawn: false }
+  env.files.set(sessionPath(ROOT, 'GONE'), JSON.stringify(gone))
+  await start($)
+  const { text } = await run($, '')
+  expect(text).toContain('Старий')
+  expect(text).not.toContain('Безвікна')
+  expect(await hoursCsv($)).toContain('Старий')
+})
+
+test('drawn: a desktop surface counts', UK, async ($: any, on: any) => {
+  const env = stub(on)
+  env.surfaces.v = ['desktop']
+  engineRow(on)
+  await workedDay($, env)
+  expect((await fileOf($, env)).drawn).toBe(true)
+  expect((await run($, '')).text).toContain('acme')
+})
+
+test('drawn: no title rewrite while the session is not drawn', { options: { language: 'uk', rewriteTitles: true } }, async ($: any, on: any) => {
+  const env = stub(on)
+  env.surfaces.v = []
+  let calls = 0
+  on('model.complete', () => (calls++, { value: { isAnswered: true, text: 'x' } }))
+  await start($)
+  await submit($)
+  expect(calls).toBe(0)
+  expect(env.surfaces.v).toEqual([])
 })

@@ -1,6 +1,6 @@
 {
   "name": "punchcard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Punchcard tracks your working time per project across all Claude Code sessions: a pane, a status line, /hours, a client report and CSV.",
   "author": {
     "name": "Stanislav Zubrytskyi"

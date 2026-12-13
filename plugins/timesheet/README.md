@@ -61,6 +61,7 @@ Command names are English in every language. The period words also work in your 
 - **Parallel sessions.** Several sessions of one project are merged, so the same minute is never counted twice. Different projects are counted separately; if they ran at the same time the totals note that they add up to more than the real time, and the overall "today" figure is real wall-clock time.
 - Time is cut at local midnight, so a late session splits across two days.
 - Scratch folders (temporary directories) are ignored.
+- Sessions with no window (`claude -p`, plugin checks, SDK runs: nothing ever drew on a terminal, desktop, VS Code or mobile surface) are not counted.
 
 ## Rounding
 
@@ -85,7 +86,7 @@ Rounding always goes up to the next step, and units under one minute are not bil
 
 ## What it runs, reads and writes
 
-**Hooks it uses.** `session.start`, `session.end`, `prompt.submit`, `turn.start`, `turn.complete` (to count working time); `command.run` for `/hours`; `prompt.compose`, which adds the short "time tracking" section to the system prompt; `tool.call`, which watches its own tool `timesheet_project` and, if installed, the optional workflow integration tool `mcp__workflow__workflow_set` (it reads the task, stage and summary from that call to tag time); and `ui.render` for the pane and the `/hours` cards. It adds one tool, `timesheet_project`, and one command, `/hours`.
+**Hooks it uses.** `session.start`, `session.end`, `prompt.submit`, `turn.start`, `turn.complete`, `session.attach` (to count working time); `command.run` for `/hours`; `prompt.compose`, which adds the short "time tracking" section to the system prompt; `tool.call`, which watches its own tool `timesheet_project` and, if installed, the optional workflow integration tool `mcp__workflow__workflow_set` (it reads the task, stage and summary from that call to tag time); and `ui.render` for the pane and the `/hours` cards. It adds one tool, `timesheet_project`, and one command, `/hours`.
 
 **Programs it runs.** Only to open a report or CSV it has just written, in your default app: `open` (macOS), `xdg-open` (Linux, WSL) or `cmd /c start` (Windows). The program names are fixed in the code; the only argument is the path of the file. On macOS, when the language is set to auto and no locale variable is set, it also runs `defaults read -g AppleLanguages` (and `AppleLocale` as a fallback) to learn your interface language. Nothing else is run.
 

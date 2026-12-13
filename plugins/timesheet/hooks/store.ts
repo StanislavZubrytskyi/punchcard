@@ -30,6 +30,7 @@ export function parseSession(text: string, noProject = ''): SessionFile | undefi
       projectSource: j.projectSource === 'user' || j.projectSource === 'claude' ? j.projectSource : 'folder',
       spans: j.spans.filter(s => s !== null && typeof s.start === 'number' && typeof s.end === 'number'),
       open: j.open !== null && j.open !== undefined && typeof j.open.start === 'number' ? j.open : null,
+      ...(typeof j.drawn === 'boolean' ? { drawn: j.drawn } : {}),
       ...(j.tag !== undefined ? { tag: j.tag } : {}),
     }
   } catch {

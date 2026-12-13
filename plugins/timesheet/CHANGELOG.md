@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Scripted sessions with no window (claude -p, plugin checks, SDK runs) are no longer counted.
+
 ## 1.1.0
 
 - Renamed to **Punchcard** (plugin `punchcard`, install: `/plugin install punchcard --marketplace StanislavZubrytskyi/punchcard`). The tool is still `timesheet_project` (now `mcp__punchcard__timesheet_project`) and the command is still `/hours`; the data folder `~/Documents/Timesheet` is unchanged, so existing data keeps working.

@@ -22,6 +22,8 @@ export type SessionFile = {
   projectSource: ProjectSource
   spans: Span[]
   open: OpenSpan | null
+  /** false: the session never drew on any surface (claude -p, plugin checks, SDK runs): not work. Missing in old files: counts. */
+  drawn?: boolean
   /** Task and stage of the last workflow_set: later spans start with them. */
   tag?: { task?: string; stage?: string }
 }

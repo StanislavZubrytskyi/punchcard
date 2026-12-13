@@ -6,6 +6,7 @@ import { t } from './i18n'
 import {
   config,
   newState,
+  onAttach,
   onEnd,
   onProjectTool,
   onPrompt,
@@ -92,6 +93,16 @@ export const register: Register = (on, options) => {
   on('turn.complete', async ($, e, next) => {
     try {
       await onTurnComplete($, st, e)
+    } catch {
+      /* ignore */
+    }
+
+    return next(e)
+  }).catch(($, e, next) => next(e))
+
+  on('session.attach', async ($, e, next) => {
+    try {
+      await onAttach($, st)
     } catch {
       /* ignore */
     }

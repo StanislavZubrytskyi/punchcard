@@ -103,6 +103,26 @@ export function save($: any, st: St): Promise<unknown> {
   return st.queue
 }
 
+/** Whether the session draws on any surface now; undefined when the host cannot say (then the session is kept). */
+async function surfacesDrawn($: any): Promise<boolean | undefined> {
+  try {
+    const list = (await $.session.surfaces()) as readonly unknown[]
+
+    return Array.isArray(list) ? list.length > 0 : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** A non-empty surfaces list makes the session drawn for good; returns true when the file changed. */
+async function markDrawn($: any, f: SessionFile): Promise<boolean> {
+  if (f.drawn === true) return false
+  if ((await surfacesDrawn($)) !== true) return false
+  f.drawn = true
+
+  return true
+}
+
 export async function load($: any, st: St, id: string, isStart: boolean): Promise<SessionFile> {
   const cfg = await config($, st)
   const now: number = await $.clock.now()
@@ -110,7 +130,10 @@ export async function load($: any, st: St, id: string, isStart: boolean): Promis
   let f = await readSession($, st.root, id, t(cfg.lang, 'noProject'))
   if (f === undefined) {
     f = { v: 1, sessionId: id, cwd, project: projectFromCwd(cwd), projectSource: 'folder', spans: [], open: null }
+    const drawn = await surfacesDrawn($)
+    if (drawn !== undefined) f.drawn = drawn
   } else {
+    await markDrawn($, f)
     // A session that died with a span open: close it at its last beat, not at "now".
     if (f.open !== null && (isStart || !isOpenLive(f.open, now))) closeOpen(f, f.open.beat)
     if (f.projectSource === 'folder' && f.cwd !== cwd) {
@@ -147,6 +170,8 @@ export async function ensure($: any, st: St): Promise<SessionFile> {
     st.file = await load($, st, id, false)
   }
   if (st.timer === null) st.timer = $.clock.every(BEAT_MS, () => void tick($, st))
+  // A desktop or remote client may attach after the start: from then on the session counts.
+  if (await markDrawn($, st.file)) await save($, st)
   // The desktop app starts sessions in a pre-warmed folder and then moves them
   // into the real project or worktree: follow the session's root, while the
   // project still comes from the folder.
@@ -204,7 +229,8 @@ export async function sessionsNow($: any, st: St): Promise<SessionFile[]> {
   const cur = st.file
   const rest = cur === null ? all : all.filter(s => s.sessionId !== cur.sessionId)
   const tmp = await tmpDirsOf($, st)
-  const list = (cur === null ? rest : [...rest, cur]).filter(f => !isScratch(f.cwd, tmp))
+  // the one place that decides what counts: not in a temp folder, and not a session that never drew on a surface
+  const list = (cur === null ? rest : [...rest, cur]).filter(f => !isScratch(f.cwd, tmp) && f.drawn !== false)
   if (!cfg.rewriteTitles) return list
   const titles = await readTitles($, st.root)
 
@@ -324,8 +350,8 @@ export async function onPrompt($: any, st: St, text: string) {
     const tl = derivedTitle(text)
     if (tl !== '') {
       f.title = tl
-      // a scripted run in a temp folder gets no rewrite: it is not work and would spend tokens
-      if (!isScratch(f.cwd, await tmpDirsOf($, st))) polishInBackground($, await config($, st), f.sessionId, text)
+      // a scripted run (temp folder, or no surface drawn yet) gets no rewrite: it is not work and would spend tokens
+      if (f.drawn !== false && !isScratch(f.cwd, await tmpDirsOf($, st))) polishInBackground($, await config($, st), f.sessionId, text)
     }
   }
   if (f.open === null || f.open.kind === 'agent') {
@@ -366,6 +392,12 @@ export async function onTurnComplete($: any, st: St, e: { agentId?: string; dura
   if (await agentsRunning($)) openSpan(f, now, 'agent')
   await save($, st)
   void refresh($, st)
+}
+
+/** A client joined the session: it draws somewhere now (ensure marks it). */
+export async function onAttach($: any, st: St) {
+  await ensure($, st)
+  await refresh($, st)
 }
 
 export async function onEnd($: any, st: St) {
