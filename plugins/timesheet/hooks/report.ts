@@ -35,7 +35,7 @@ const PAPER_CSS = `
   th { text-align: left; font-size: 11.5px; letter-spacing: .4px; color: #5d625e; font-weight: 600; padding: 8px 6px; border-bottom: 1px solid #d9dcd7; }
   td { padding: 9px 6px; border-bottom: 1px solid #eceeea; vertical-align: top; }
   td.h, th.h { text-align: right; width: 110px; white-space: nowrap; }
-  td.d { width: 92px; color: #5d625e; }
+  td.d { width: 1%; white-space: nowrap; padding-right: 18px; color: #5d625e; }
   tr.task td { padding-top: 18px; font-weight: 700; border-bottom: 1px solid #d9dcd7; }
   tr.task td.h { color: #1d7a45; }
   tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid #1b1d1b; padding-top: 12px; }
@@ -139,6 +139,7 @@ const DARK_CSS = `
   th { color: var(--t3); font-size: 12px; font-weight: 600; }
   td.n, th.n { text-align: right; white-space: nowrap; }
   td.dim { color: var(--t3); }
+  td.nw { white-space: nowrap; }
 `
 
 /** The dark overview for yourself: projects (with billable hours), days and tasks in exact minutes; under a minute hidden. */
@@ -154,12 +155,12 @@ export function overviewReport(c: Computed, period: Period, now: number, cfg: Pi
         `<tr><td>${esc(p.project)}</td><td class="n">${d15(p.workMs)}</td><td class="n">${d15(p.claudeMs)}</td><td class="n dim">${d15(p.pauseMs)}</td><td class="n">${esc(fmt.hours(lang, billable(c, p.project, rule)))}</td></tr>`,
     )
     .join('')
-  const dayRows = c.days.map(d => `<tr><td>${esc(fmt.dayLabel(lang, d.day))}</td><td class="n">${d15(d.workMs)}</td><td class="n">${d15(d.claudeMs)}</td></tr>`).join('')
+  const dayRows = c.days.map(d => `<tr><td class="nw">${esc(fmt.dayLabel(lang, d.day))}</td><td class="n">${d15(d.workMs)}</td><td class="n">${d15(d.claudeMs)}</td></tr>`).join('')
   const taskRows = c.taskDays
     .filter(r => isShown(r.workMs))
     .map(
       r =>
-        `<tr><td>${esc(r.project)}</td><td>${esc(r.task)}</td><td class="dim">${esc(fmt.dayLabel(lang, r.day))}</td><td class="n">${d15(r.workMs)}</td><td class="n">${d15(r.claudeMs)}</td></tr>`,
+        `<tr><td>${esc(r.project)}</td><td>${esc(r.task)}</td><td class="dim nw">${esc(fmt.dayLabel(lang, r.day))}</td><td class="n">${d15(r.workMs)}</td><td class="n">${d15(r.claudeMs)}</td></tr>`,
     )
     .join('')
 

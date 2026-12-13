@@ -4,7 +4,7 @@ import { ell, fmt, t, textWidth, type Lang } from '../i18n'
 import { HOUR } from '../model'
 import { CELL_PX, G, T1, T2, T3, codeChip, progressBar, wrap, type Piece } from './pieces'
 
-// The desktop card of every /hours answer (approved mockup chat-output.html).
+// The desktop card of every /hours answer.
 // Text is Box/Text; the bars, tiles and the command chip are small fixed-size Svg pieces.
 
 const CARD_MAX_PX = 560

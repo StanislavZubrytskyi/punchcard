@@ -14,7 +14,7 @@ import { BG } from './ui/pieces'
 
 const PERIOD_EN = { month: ['month'], week: ['week'] }
 
-/** Period words: English always, the UI language's, and Ukrainian (the words 0.1 took). */
+/** Period words: English always, the UI language's, and Ukrainian. */
 const wordsOf = (lang: Lang, key: 'periodMonth' | 'periodWeek') =>
   new Set([...(key === 'periodMonth' ? PERIOD_EN.month : PERIOD_EN.week), ...list(lang, key), ...list('uk', key)].map(w => w.toLowerCase()))
 
@@ -57,7 +57,7 @@ const splitArgs = (words: string[], now: number, lang: Lang): { period: Period; 
 /** A project name as a file name: no path separators or reserved characters, no leading dots or "..", at most 80 characters. */
 export function safeName(name: string): string {
   const s = name
-    .replace(/[\/\\:*?"<>|\u0000-\u001f]/g, '-')
+    .replace(/[\/\\:*?"'<>|&^%!`$;()\u0000-\u001f]/g, '-')
     .replace(/\.{2,}/g, '.')
     .replace(/^[.\s]+/, '')
     .trim()

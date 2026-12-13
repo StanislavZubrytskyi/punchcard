@@ -202,7 +202,7 @@ test('projectFromCwd: last folder, a worktree counts as its repo; no rule for an
 
 const BASE = '/home/tester'
 let n = 0
-type WorldOpts = { platform?: string; model?: (prompt: string) => unknown; seed?: (home: string) => Record<string, string> }
+type WorldOpts = { cwd?: string; failWrite?: boolean; platform?: string; model?: (prompt: string) => unknown; seed?: (home: string) => Record<string, string> }
 function world(on: any, env: Record<string, string> = {}, o: WorldOpts = {}) {
   const HOME = `${BASE}/${Date.now()}-${n++}`
   const files = new Map<string, string>(Object.entries(o.seed?.(HOME) ?? {}))
@@ -217,7 +217,7 @@ function world(on: any, env: Record<string, string> = {}, o: WorldOpts = {}) {
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('ui.status', (_: unknown, e: any) => (statuses.push(String(e.text ?? e)), { value: undefined }))
   on('session.id', () => ({ value: 'S1' }))
-  on('session.cwd', () => ({ value: '/home/user/projects/shop' }))
+  on('session.cwd', () => ({ value: o.cwd ?? '/home/user/projects/shop' }))
   on('session.info', () => ({ value: { transcriptPath: '', state: { status: 'busy' }, ...(o.platform !== undefined ? { platform: o.platform } : {}) } }))
   on('ui.toast', (_: unknown, e: any) => (toasts.push(String(e.text ?? e)), { value: undefined }))
   on('agent.list', () => ({ value: [] }))
@@ -231,7 +231,12 @@ function world(on: any, env: Record<string, string> = {}, o: WorldOpts = {}) {
   })
   on('prompt.submit', (_: unknown, e: any) => ({ text: e.text }))
   on('turn.complete', () => ({ text: 'ok' }))
-  on('fs.write', (_: unknown, e: any) => (files.set(String(e.path), e.text), { value: undefined }))
+  on('fs.write', (_: unknown, e: any) => {
+    if (o.failWrite === true) throw new Error('read-only')
+    files.set(String(e.path), e.text)
+
+    return { value: undefined }
+  })
   on('fs.read', (_: unknown, e: any) => ({ value: files.get(e.path) as string }))
   on('fs.exists', (_: unknown, e: any) => ({ value: files.has(e.path) }))
   on('fs.list', (_: unknown, e: any) => ({
@@ -375,6 +380,9 @@ test('file names: separators, reserved characters, leading dots and ".." never r
   expect(safeName('a/b\\c:d*e?f"g<h>i|j')).toBe('a-b-c-d-e-f-g-h-i-j')
   expect(safeName('.hidden')).toBe('hidden')
   expect(safeName('...')).toBe('project')
+  // nothing that cmd.exe or a shell reads as a separator or an expansion survives
+  expect(safeName('a&b^c%d!e`f$g;h(i)j\'k')).toBe('a-b-c-d-e-f-g-h-i-j-k')
+  expect(safeName('x & calc')).toBe('x - calc')
   expect(Array.from(safeName('я'.repeat(200))).length).toBe(80)
 })
 
@@ -480,4 +488,36 @@ const STAGE2 = true
 test('stage 2 guard: every non-uk dictionary is translated (on from stage 2)', async () => {
   if (!STAGE2) return
   for (const lang of LANGS) if (lang !== 'uk') expect([lang, JSON.stringify(dict(lang)) === JSON.stringify(dict('uk'))]).toEqual([lang, false])
+})
+
+test('report dates never wrap: the date cell is nowrap and sized to its content, in the client report and the overview', async () => {
+  const c = dec13(true)
+  const period = { range: DEC, label: '2026-12', title: 'December 2026' }
+  for (const lang of LANGS) {
+    const client = clientReport(c, 'A', period, NOW, { lang, brand: '', rounding: rule(15, 'project-day') })
+    expect(client).toMatch(/td\.d \{[^}]*white-space: nowrap/)
+    expect(client).toContain('<td class="d">')
+    const over = overviewReport(c, period, NOW, { lang, rounding: rule(15, 'project-day') })
+    expect(over).toContain('td.nw { white-space: nowrap; }')
+    expect(over).toContain('<td class="nw">')
+    expect(over).toContain('<td class="dim nw">')
+  }
+})
+
+test('titles: a scratch (temp folder) session is never sent to Haiku', UKO, async ($: any, on: any) => {
+  const w = world(on, {}, { cwd: '/tmp/scratch-run' })
+  await work($, w)
+  expect(w.models.calls).toBe(0)
+})
+
+test('a failed write tells once, in the UI language, that time is not being saved', UKO, async ($: any, on: any) => {
+  const w = world(on, {}, { failWrite: true })
+  await work($, w)
+  const hits = w.toasts.filter(x => x.includes('не вдалося записати'))
+  expect(hits).toHaveLength(1)
+  expect(hits[0]).toContain('~/Documents/Timesheet')
+})
+
+test('every dictionary has the write-failure notice with its {path}', async () => {
+  for (const lang of LANGS) expect([lang, t(lang, 'noticeWriteFailed', { path: 'P' }).includes('P')]).toEqual([lang, true])
 })

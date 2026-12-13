@@ -47,7 +47,7 @@ export const register: Register = (on, options) => {
     return { text }
   }).catch(($, e, next) => next(e))
 
-  // Every /hours row, drawn as the card of the approved mockup chat-output.html. The data comes from what
+  // Every /hours row, drawn as a card. The data comes from what
   // the command stored when it answered, never from a fresh compute: an old row keeps its own figures.
   // Terminal, mobile, and a row whose data is gone (/clear) keep the markdown text.
   on('ui.render', { plugin: '*', component: 'CommandOutput' }, async ($, e, next) => {
@@ -115,7 +115,7 @@ export const register: Register = (on, options) => {
     const str = (k: string) => (typeof input[k] === 'string' ? (input[k] as string).trim() : '')
 
     if (tool === PROJECT_TOOL) return onProjectTool($, st, str('project'), str('task'))
-    // The workflow mod's tool is optional: when some setup has it, its task and stage tag the spans too.
+    // The workflow integration's tool is optional: when some setup has it, its task and stage tag the spans too.
     if (tool !== WF_TOOL) return next(e)
 
     const out = await next(e)

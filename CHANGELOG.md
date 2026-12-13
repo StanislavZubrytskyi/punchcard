@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+- Report dates no longer wrap onto two lines (client report and overview).
+- Task-title rewriting is skipped for scripted runs in temporary folders.
+- File names of reports and CSV no longer contain characters that a shell or cmd.exe reads as separators (`& ^ % ! \` $ ; ( )` and quotes).
+- A one-time notice, in all 10 languages, when the data folder cannot be written.
+- The plugin declares that it uses no network hosts; the language setting describes how Auto is detected.
+- README: the rounding example states its condition, a section on what the mod adds to Claude, a fuller privacy note, and how to change settings.
+- Screenshots regenerated from the real code and consistent figures.
+
 ## 1.0.0
 
 First public release.

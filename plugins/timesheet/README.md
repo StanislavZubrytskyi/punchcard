@@ -21,20 +21,26 @@ A Claude Code mod that counts your working time per project across all your Clau
 /plugin install timesheet --marketplace StanislavZubrytskyi/claude-timesheet
 ```
 
-Claude Code asks whether to add the marketplace (answer `y`), then which scope to install into, then shows the settings screen. All settings have defaults, so you can accept the screen as it is. Change them later from the plugin's settings.
+From the terminal the CLI adds the marketplace automatically and installs at user scope by default; inside a session Claude Code walks you through the same steps. All settings have defaults, so you can accept them as they are.
+
+Start a new session after installing: the mod loads when a session starts.
+
+To change settings later, open `/plugin`, pick timesheet and choose configure, or run:
+
+```
+claude plugin configure timesheet@claude-timesheet
+```
 
 ## Settings
 
 | Setting | Default | Values |
 |---|---|---|
-| Language | `auto` | `auto`, `en`, `uk`, `ru`, `de`, `fr`, `es`, `pt-BR`, `pl`, `ja`, `zh-CN`. Auto follows your system, English otherwise. |
+| Language | `auto` | `auto`, `en`, `uk`, `ru`, `de`, `fr`, `es`, `pt-BR`, `pl`, `ja`, `zh-CN`. Auto: from `LANG` or the macOS language, English otherwise. |
 | Your name or company | empty | Free text. Shown in the client report header. Empty: the header says just "Work report". |
 | Data folder | `~/Documents/Timesheet` | A path. Sessions, reports and CSV are kept here. |
 | Rounding step | `15` | `0`, `5`, `15`, `30` minutes. Applied to billable time only. |
 | Round per | `project-day` | `project-day` (each project per day) or `task-day` (each task per day). |
 | Rewrite task titles | on | On or off. Uses Claude Haiku once per session. |
-
-<img src="docs/settings.png" alt="Settings" width="420">
 
 ## Commands
 
@@ -64,18 +70,26 @@ Rounding applies to billable time only, shown as decimal hours (2.75 h). Everyth
 |---|---|
 | No rounding | 2.47 h |
 | Project per day, 15 min (default) | 2.75 h |
-| Task per day, 15 min | 3.5 h (each task is rounded separately, so there are more round-ups) |
+| Task per day, 15 min | 3.5 h, if each project has two tasks that day (A: 50 + 8 min, B: 46 + 10, C: 31 + 3), because each task rounds up on its own. With one task per project it is 2.75 h. |
 | Project per day, 30 min | 3 h |
 
 Rounding always goes up to the next step, and units under one minute are not billed. The default rounds once per project per day, which keeps a new user from over-billing a client.
 
 <img src="docs/client-report.png" alt="Client report" width="560">
 
+## What it adds to Claude
+
+- A short section in the system prompt of every session (a few lines, a small token cost) telling Claude to name the project and the task for time tracking.
+- A tool, `timesheet_project`, that Claude calls to set the project (when the folder name does not match the client) and the current task title for the report. If you set the project yourself with `/hours project`, the tool changes nothing.
+- If an optional workflow integration is installed (tool `mcp__workflow__workflow_set`), the mod reads task names from it. Nothing depends on it.
+
 ## Privacy
 
 All data stays on your machine, in the data folder you choose. Nothing is sent anywhere by this mod.
 
-The one exception is the optional task-title rewriting: the first prompt of a session is sent to Claude Haiku through your own Claude account to produce a short title. It spends a few tokens per session. Turn it off with the "Rewrite task titles" setting and titles are taken from the session as it is.
+The one exception is the optional task-title rewriting: the first prompt of a session is sent to Claude Haiku through your own Claude account to produce a short title. This happens once per session, and again when you run `/hours` for up to 20 sessions that are still waiting for a title. It spends a few tokens each time. Sessions in temporary folders are skipped. Turn it off with the "Rewrite task titles" setting and titles are taken from the session as it is.
+
+If the data folder is under `~/Documents` and iCloud "Desktop & Documents" sync is on, macOS will sync the data to iCloud. If you do not want that, set the data folder to another location.
 
 ## Languages
 

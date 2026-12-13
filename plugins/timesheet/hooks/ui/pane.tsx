@@ -22,7 +22,7 @@ import {
 } from './pieces'
 
 // The "Time" pane: the widget card, the terminal text and the full-height
-// desktop pane of the approved mockup pane-full.html.
+// desktop pane.
 
 const hhmm = (ms: number) => {
   const at = new Date(ms)
@@ -134,7 +134,7 @@ export async function renderPane($: any, e: any, st: St) {
   )
 }
 
-// ---- the desktop pane (approved mockup pane-full.html) ----------------------
+// ---- the desktop pane ----------------------
 
 function desktopPane($: any, e: any, d: PaneData, lang: Lang) {
   const dur = (ms: number) => fmt.duration(lang, ms)

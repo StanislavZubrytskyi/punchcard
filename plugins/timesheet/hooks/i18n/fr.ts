@@ -170,6 +170,7 @@ export const fr: Messages = {
   // ---- one-time notices
   noticeDataDir: 'Timesheet : le dossier de données «\u00a0{path}\u00a0» n’a pas été retenu (un chemin complet ou ~/… est requis), les données sont écrites dans {fallback}.',
   noticeOldData: 'Timesheet : les anciennes données restent dans {old}, les nouvelles sont écrites dans {current}.',
+  noticeWriteFailed: 'Timesheet : impossible d’écrire dans le dossier de données {path}. Le temps n’est pas enregistré ; vérifiez que le dossier existe et qu’il est accessible en écriture.',
 
   // ---- CSV
   csvHeader: ['date', 'projet', 'tâche', 'étape', 'type', 'début', 'fin', 'minutes', 'session'],

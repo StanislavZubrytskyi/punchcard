@@ -7,7 +7,6 @@ import { listSessions, readSession, writeSession, type SessionCache } from './st
 import { polishInBackground, readTitles } from './titles'
 
 // The session file of this session: load, ensure, save, spans and the heartbeat.
-// The logic is timesheet 0.1's, moved here unchanged.
 
 /** The plugin's name: the pane id, the tool's prefix. register.tsx and commands.ts repeat it as a literal where the engine reads it statically. */
 export const PLUGIN = 'timesheet'
@@ -15,7 +14,7 @@ export const PANE = PLUGIN
 export const PROJECT_TOOL_NAME = `${PLUGIN}_project`
 export const PROJECT_TOOL = `mcp__${PLUGIN}__${PROJECT_TOOL_NAME}`
 /**
- * Optional: a private workflow mod's tool. When some setup has it, its task and
+ * Optional: an optional workflow integration's tool. When some setup has it, its task and
  * stage tag the spans; nothing depends on it (no dependency is declared), and
  * any setup can name the task through timesheet_project's `task` instead.
  */
@@ -83,12 +82,23 @@ export const openSpan = (f: SessionFile, at: number, kind: 'turn' | 'agent') => 
   f.open = { start: at, beat: at, kind, ...clean(f.tag ?? {}) }
 }
 
+/** The first failed write tells once, in the UI language, that time is not being saved. */
+async function writeFailed($: any, st: St, root: string): Promise<void> {
+  try {
+    const cfg = await config($, st)
+    const home: string | undefined = (await $.env.get('HOME')) ?? (await $.env.get('USERPROFILE'))
+    noticeOnce($, st, 'writeFailed', t(cfg.lang, 'noticeWriteFailed', { path: tilde(root, home) }))
+  } catch {
+    /* a notice is never worth a failure */
+  }
+}
+
 export function save($: any, st: St): Promise<unknown> {
   const f = st.file
   if (f === null) return st.queue
   const snap = JSON.parse(JSON.stringify(f)) as SessionFile
   const root = st.root
-  st.queue = st.queue.then(() => writeSession($, root, snap)).catch(() => undefined)
+  st.queue = st.queue.then(() => writeSession($, root, snap)).catch(() => writeFailed($, st, root))
 
   return st.queue
 }
@@ -314,7 +324,8 @@ export async function onPrompt($: any, st: St, text: string) {
     const tl = derivedTitle(text)
     if (tl !== '') {
       f.title = tl
-      polishInBackground($, await config($, st), f.sessionId, text)
+      // a scripted run in a temp folder gets no rewrite: it is not work and would spend tokens
+      if (!isScratch(f.cwd, await tmpDirsOf($, st))) polishInBackground($, await config($, st), f.sessionId, text)
     }
   }
   if (f.open === null || f.open.kind === 'agent') {

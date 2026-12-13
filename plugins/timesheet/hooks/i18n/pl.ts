@@ -169,6 +169,7 @@ export const pl: Messages = {
   // ---- one-time notices
   noticeDataDir: 'Timesheet: folderu danych „{path}” nie przyjęto (potrzebna pełna ścieżka lub ~/…), dane zapisują się w {fallback}.',
   noticeOldData: 'Timesheet: wcześniejsze dane zostają w {old}, nowe zapisują się w {current}.',
+  noticeWriteFailed: 'Timesheet: nie udało się zapisać w folderze danych {path}. Czas nie jest zapisywany; sprawdź, czy folder istnieje i jest zapisywalny.',
 
   // ---- CSV
   csvHeader: ['data', 'projekt', 'zadanie', 'etap', 'typ', 'początek', 'koniec', 'minuty', 'sesja'],

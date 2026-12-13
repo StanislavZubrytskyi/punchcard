@@ -1,5 +1,5 @@
-// English: the strings of the approved mockup (docs/product/timesheet-mockups/v1-en.html),
-// the rest translated from uk.ts. Between a number and its unit stands U+00A0.
+// English: the source dictionary,
+// the rest translated from it. Between a number and its unit stands U+00A0.
 import type { Messages } from './types'
 
 export const en: Messages = {
@@ -170,6 +170,7 @@ export const en: Messages = {
   // ---- one-time notices
   noticeDataDir: 'Timesheet: the data folder “{path}” was not used (a full path or ~/… is required); data is written to {fallback}.',
   noticeOldData: 'Timesheet: earlier data stays in {old}; new data is written to {current}.',
+  noticeWriteFailed: 'Timesheet: could not write to the data folder {path}. Time is not being saved; check that the folder exists and is writable.',
 
   // ---- CSV
   csvHeader: ['date', 'project', 'task', 'stage', 'type', 'start', 'end', 'minutes', 'session'],

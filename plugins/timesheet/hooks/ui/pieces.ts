@@ -1,7 +1,7 @@
 import { ell, fmt, t, textWidth, type Lang } from '../i18n'
 import type { RecentTask } from '../model'
 
-// The full-height desktop pane of the approved mockup (timesheet-mockups/pane-full.html).
+// The full-height desktop pane.
 // Text blocks are Box/Text; what needs exact drawing is a small fixed-size Svg piece.
 
 export const BG = '#0e100e'

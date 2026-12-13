@@ -1,6 +1,6 @@
 {
   "name": "timesheet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tracks your working time per project across all Claude Code sessions: a pane, a status line, /hours, a client report and CSV.",
   "author": {
     "name": "Stanislav Zubrytskyi"
@@ -16,13 +16,16 @@
     "report",
     "csv"
   ],
+  "network": {
+    "hosts": []
+  },
   "icon": "./.claude-plugin/icon.png",
   "types": "./types/index.d.ts",
   "userConfig": {
     "language": {
       "type": "string",
       "title": "Language",
-      "description": "Auto follows your system, English otherwise",
+      "description": "Auto: from LANG or macOS language, English otherwise",
       "default": "auto",
       "options": [
         "auto",

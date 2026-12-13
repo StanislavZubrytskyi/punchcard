@@ -1,8 +1,7 @@
 import { ell, fmt, t, textWidth, type Lang } from '../i18n'
 import { esc } from './pieces'
 
-// The pane card of the approved mockup (timesheet-mockups/index.html, "B" style),
-// drawn as one SVG, 320 CSS px wide.
+// The pane card, drawn as one SVG, 320 CSS px wide.
 const W = 320
 const G = '#3ee07a'
 const T1 = '#f2f5f2'
