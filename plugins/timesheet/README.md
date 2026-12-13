@@ -1,8 +1,8 @@
-# Zubrytskyi Timesheet
+# Punchcard
 
 A Claude Code mod that counts your working time per project across all your Claude Code sessions, and turns it into a client report or a CSV.
 
-<img src="docs/pane.png" alt="The Timesheet pane" width="320">
+<img src="docs/pane.png" alt="The Punchcard pane" width="320">
 
 ## What it does
 
@@ -18,17 +18,17 @@ A Claude Code mod that counts your working time per project across all your Clau
 ## Install
 
 ```
-/plugin install zubrytskyi-timesheet --marketplace StanislavZubrytskyi/claude-timesheet
+/plugin install punchcard --marketplace StanislavZubrytskyi/punchcard
 ```
 
 From the terminal the CLI adds the marketplace automatically and installs at user scope by default; inside a session Claude Code walks you through the same steps. All settings have defaults, so you can accept them as they are.
 
 Start a new session after installing: the mod loads when a session starts.
 
-To change settings later, open `/plugin`, pick zubrytskyi-timesheet and choose configure, or run:
+To change settings later, open `/plugin`, pick punchcard and choose configure, or run:
 
 ```
-claude plugin configure zubrytskyi-timesheet@claude-timesheet
+claude plugin configure punchcard@punchcard
 ```
 
 ## Settings

@@ -167,9 +167,9 @@ export const es: Messages = {
   thBillable: 'Facturable',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: no se usó la carpeta de datos «{path}» (hace falta una ruta completa o ~/…); los datos se guardan en {fallback}.',
-  noticeOldData: 'Timesheet: los datos anteriores se quedan en {old}; los nuevos se guardan en {current}.',
-  noticeWriteFailed: 'Timesheet: no se pudo escribir en la carpeta de datos {path}. El tiempo no se está guardando; comprueba que la carpeta existe y que se puede escribir en ella.',
+  noticeDataDir: 'Punchcard: no se usó la carpeta de datos «{path}» (hace falta una ruta completa o ~/…); los datos se guardan en {fallback}.',
+  noticeOldData: 'Punchcard: los datos anteriores se quedan en {old}; los nuevos se guardan en {current}.',
+  noticeWriteFailed: 'Punchcard: no se pudo escribir en la carpeta de datos {path}. El tiempo no se está guardando; comprueba que la carpeta existe y que se puede escribir en ella.',
 
   // ---- CSV
   csvHeader: ['fecha', 'proyecto', 'tarea', 'etapa', 'tipo', 'inicio', 'fin', 'minutos', 'sesión'],

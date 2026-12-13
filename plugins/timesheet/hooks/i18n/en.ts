@@ -149,8 +149,8 @@ export const en: Messages = {
   fineBreaks: 'Includes work in Claude Code sessions with short review breaks under 15 minutes.',
 
   // ---- overview report
-  overviewTitle: 'Timesheet: {label} overview',
-  overviewHead: 'Timesheet: overview',
+  overviewTitle: 'Punchcard: {label} overview',
+  overviewHead: 'Punchcard: overview',
   parallelOverview: 'parallel work: the sum of projects is greater than the total time',
   tileWork: 'working time',
   tileClaude: 'Claude worked',
@@ -168,9 +168,9 @@ export const en: Messages = {
   thBillable: 'Billable',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: the data folder “{path}” was not used (a full path or ~/… is required); data is written to {fallback}.',
-  noticeOldData: 'Timesheet: earlier data stays in {old}; new data is written to {current}.',
-  noticeWriteFailed: 'Timesheet: could not write to the data folder {path}. Time is not being saved; check that the folder exists and is writable.',
+  noticeDataDir: 'Punchcard: the data folder “{path}” was not used (a full path or ~/… is required); data is written to {fallback}.',
+  noticeOldData: 'Punchcard: earlier data stays in {old}; new data is written to {current}.',
+  noticeWriteFailed: 'Punchcard: could not write to the data folder {path}. Time is not being saved; check that the folder exists and is writable.',
 
   // ---- CSV
   csvHeader: ['date', 'project', 'task', 'stage', 'type', 'start', 'end', 'minutes', 'session'],

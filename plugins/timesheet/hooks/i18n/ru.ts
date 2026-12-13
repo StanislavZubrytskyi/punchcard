@@ -167,9 +167,9 @@ export const ru: Messages = {
   thBillable: 'К оплате',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: папка данных «{path}» не принята (нужен полный путь или ~/…), данные пишутся в {fallback}.',
-  noticeOldData: 'Timesheet: прежние данные остаются в {old}, новые пишутся в {current}.',
-  noticeWriteFailed: 'Timesheet: не удалось записать в папку данных {path}. Время не сохраняется; проверьте, что папка существует и доступна для записи.',
+  noticeDataDir: 'Punchcard: папка данных «{path}» не принята (нужен полный путь или ~/…), данные пишутся в {fallback}.',
+  noticeOldData: 'Punchcard: прежние данные остаются в {old}, новые пишутся в {current}.',
+  noticeWriteFailed: 'Punchcard: не удалось записать в папку данных {path}. Время не сохраняется; проверьте, что папка существует и доступна для записи.',
 
   // ---- CSV
   csvHeader: ['дата', 'проект', 'задача', 'этап', 'тип', 'начало', 'конец', 'минуты', 'сессия'],

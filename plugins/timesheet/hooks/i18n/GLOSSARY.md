@@ -1,4 +1,4 @@
-# Timesheet glossary
+# Punchcard glossary
 
 Key terms, one rendering per language. Use these and nothing else; if a new
 string needs a term, look it up here first. English is the source; the other languages are translated from it and are model translations:

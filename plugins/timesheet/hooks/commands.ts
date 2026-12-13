@@ -180,8 +180,8 @@ export async function hoursCommand($: any, st: St, args: string): Promise<ChatAn
 
 // ---- answers kept with the conversation -------------------------------------
 
-/** 'zubrytskyi-timesheet' is PLUGIN (session.ts): the engine reads state references as literals in the file that uses them. */
-const ANSWERS = { plugin: 'zubrytskyi-timesheet', key: 'answers' } as const
+/** 'punchcard' is PLUGIN (session.ts): the engine reads state references as literals in the file that uses them. */
+const ANSWERS = { plugin: 'punchcard', key: 'answers' } as const
 const KEEP = 40
 const MAX_CHARS = 90_000
 

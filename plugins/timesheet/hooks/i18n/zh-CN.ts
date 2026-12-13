@@ -167,9 +167,9 @@ export const zhCN: Messages = {
   thBillable: '计费',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet:未采用数据文件夹“{path}”(需要完整路径或 ~/…),数据将写入 {fallback}。',
-  noticeOldData: 'Timesheet:之前的数据保留在 {old},新数据将写入 {current}。',
-  noticeWriteFailed: 'Timesheet:无法写入数据文件夹 {path}。时间未被保存;请检查该文件夹是否存在且可写。',
+  noticeDataDir: 'Punchcard:未采用数据文件夹“{path}”(需要完整路径或 ~/…),数据将写入 {fallback}。',
+  noticeOldData: 'Punchcard:之前的数据保留在 {old},新数据将写入 {current}。',
+  noticeWriteFailed: 'Punchcard:无法写入数据文件夹 {path}。时间未被保存;请检查该文件夹是否存在且可写。',
 
   // ---- CSV
   csvHeader: ['日期', '项目', '任务', '阶段', '类型', '开始', '结束', '分钟', '会话'],

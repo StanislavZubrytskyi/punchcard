@@ -1,4 +1,4 @@
-// Ukrainian: the first dictionary of Timesheet. This dictionary is
+// Ukrainian: the first dictionary of Punchcard. This dictionary is
 // the shape every other language follows (`Messages` in ./types).
 //
 // Values: a string with `{name}` placeholders; a plural, one string per
@@ -172,9 +172,9 @@ export const uk = {
   thBillable: 'До рахунку',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: папку даних «{path}» не взято (потрібен повний шлях або ~/…), дані пишуться в {fallback}.',
-  noticeOldData: 'Timesheet: попередні дані лишаються в {old}, нові пишуться в {current}.',
-  noticeWriteFailed: 'Timesheet: не вдалося записати в папку даних {path}. Час не зберігається; перевірте, що папка існує й доступна для запису.',
+  noticeDataDir: 'Punchcard: папку даних «{path}» не взято (потрібен повний шлях або ~/…), дані пишуться в {fallback}.',
+  noticeOldData: 'Punchcard: попередні дані лишаються в {old}, нові пишуться в {current}.',
+  noticeWriteFailed: 'Punchcard: не вдалося записати в папку даних {path}. Час не зберігається; перевірте, що папка існує й доступна для запису.',
 
   // ---- CSV
   csvHeader: ['дата', 'проєкт', 'задача', 'етап', 'тип', 'початок', 'кінець', 'хвилини', 'сесія'],

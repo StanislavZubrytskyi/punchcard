@@ -11,7 +11,7 @@ import { derivedTitle } from './model'
 
 const derivedOk = (text: string) => !/[\uD800-\uDBFF]…$/.test(derivedTitle(text))
 
-// timesheet 1.0, stage 1: rounding rules, settings, language detection, formats, width.
+// punchcard 1.0, stage 1: rounding rules, settings, language detection, formats, width.
 
 const at = (h: number, m: number, day = 13) => new Date(2026, 11, day, h, m).getTime()
 const DEC = { from: at(0, 0, 1), to: at(0, 0, 31) }
@@ -300,7 +300,7 @@ test('a 10 h 59 min figure fits its column in the chat card, the pane and the wi
   expect(text).toContain(LONG)
 
   // chat card: the value Box (duration + share) is at least as wide as its text
-  let ui: any = await $.ui.mount({ plugin: 'zubrytskyi-timesheet', component: 'CommandOutput', requestId: 'r', props: { command: 'hours', args: '', text, isErrored: false }, surface: 'desktop' })
+  let ui: any = await $.ui.mount({ plugin: 'punchcard', component: 'CommandOutput', requestId: 'r', props: { command: 'hours', args: '', text, isErrored: false }, surface: 'desktop' })
   const boxes = (await ui.findAll({ type: 'Box' })).filter((b: any) => typeof b.props?.width === 'number' && b.props?.flexShrink === 0)
   const value = boxes.find((b: any) => JSON.stringify(b).includes(LONG.replace(/\u00a0/g, '\\u00a0')) || JSON.stringify(b).includes(LONG))
   expect(value).toBeDefined()
@@ -308,7 +308,7 @@ test('a 10 h 59 min figure fits its column in the chat card, the pane and the wi
   await ui.unmount()
 
   // desktop pane: the recent-task duration column
-  ui = await $.ui.mount({ plugin: 'zubrytskyi-timesheet', component: 'Pane', requestId: 'zubrytskyi-timesheet', props: { title: 'x', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} }, surface: 'desktop' })
+  ui = await $.ui.mount({ plugin: 'punchcard', component: 'Pane', requestId: 'punchcard', props: { title: 'x', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} }, surface: 'desktop' })
   const cols = (await ui.findAll({ type: 'Box' })).filter((b: any) => typeof b.props?.width === 'number' && b.props?.justifyContent === 'flex-end')
   const durCol = cols.find((b: any) => JSON.stringify(b).includes(LONG))
   expect(durCol).toBeDefined()
@@ -318,7 +318,7 @@ test('a 10 h 59 min figure fits its column in the chat card, the pane and the wi
   await ui.unmount()
 
   // widget: the project bar ends before the right-aligned figure starts
-  ui = await $.ui.mount({ plugin: 'zubrytskyi-timesheet', component: 'Pane', requestId: 'zubrytskyi-timesheet', props: { title: 'x', isFocused: false, bodyColumns: 62, placement: 'widget', scroll: { offset: 0, bodyRows: 20 }, view: {} }, surface: 'desktop' })
+  ui = await $.ui.mount({ plugin: 'punchcard', component: 'Pane', requestId: 'punchcard', props: { title: 'x', isFocused: false, bodyColumns: 62, placement: 'widget', scroll: { offset: 0, bodyRows: 20 }, view: {} }, surface: 'desktop' })
   const svg = String((await ui.find({ type: 'Svg' }))?.props.source ?? '')
   expect(svg).toContain(LONG)
   const bar = /<rect x="75" y="[\d.]+" width="(\d+)" height="4"/.exec(svg)
@@ -434,7 +434,7 @@ test('titles: a timeout leaves no mark (tried again), an answer in CJK quotes is
 test('timesheet_project names the task in any setup; project and task alone or together', UKO, async ($: any, on: any) => {
   const w = world(on)
   await work($, w)
-  const PROJ = 'mcp__zubrytskyi-timesheet__timesheet_project'
+  const PROJ = 'mcp__punchcard__timesheet_project'
   let r = await $.tool.call({ tool: PROJ, task: 'Розробка кошика' })
   expect(JSON.stringify(r)).toContain('Задача: Розробка кошика.')
   await $.prompt.submit({ text: 'далі' })

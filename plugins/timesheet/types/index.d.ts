@@ -36,7 +36,7 @@ export type ChatEntry = { args: string; text: string; answer: ChatAnswer }
 
 declare module 'claude-code' {
   interface PluginState {
-    'zubrytskyi-timesheet': {
+    'punchcard': {
       /** The last answers of /hours, newest last: what the desktop card of a row is drawn from. */
       answers: ChatEntry[]
     }

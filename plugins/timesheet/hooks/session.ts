@@ -9,7 +9,7 @@ import { polishInBackground, readTitles } from './titles'
 // The session file of this session: load, ensure, save, spans and the heartbeat.
 
 /** The plugin's name: the pane id, the MCP server name of the tool. register.tsx and commands.ts repeat it as a literal where the engine reads it statically. */
-export const PLUGIN = 'zubrytskyi-timesheet'
+export const PLUGIN = 'punchcard'
 export const PANE = PLUGIN
 export const PROJECT_TOOL_NAME = 'timesheet_project'
 export const PROJECT_TOOL = `mcp__${PLUGIN}__${PROJECT_TOOL_NAME}`

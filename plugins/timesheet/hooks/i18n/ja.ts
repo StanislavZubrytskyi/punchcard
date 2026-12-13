@@ -167,9 +167,9 @@ export const ja: Messages = {
   thBillable: '請求対象',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: データフォルダ「{path}」は使用されません(フルパスまたは ~/… が必要です)。データは {fallback} に保存されます。',
-  noticeOldData: 'Timesheet: これまでのデータは {old} に残り、新しいデータは {current} に保存されます。',
-  noticeWriteFailed: 'Timesheet: データフォルダ {path} に書き込めませんでした。時間は保存されていません。フォルダが存在し、書き込み可能か確認してください。',
+  noticeDataDir: 'Punchcard: データフォルダ「{path}」は使用されません(フルパスまたは ~/… が必要です)。データは {fallback} に保存されます。',
+  noticeOldData: 'Punchcard: これまでのデータは {old} に残り、新しいデータは {current} に保存されます。',
+  noticeWriteFailed: 'Punchcard: データフォルダ {path} に書き込めませんでした。時間は保存されていません。フォルダが存在し、書き込み可能か確認してください。',
 
   // ---- CSV
   csvHeader: ['日付', 'プロジェクト', 'タスク', '段階', '種別', '開始', '終了', '分', 'セッション'],

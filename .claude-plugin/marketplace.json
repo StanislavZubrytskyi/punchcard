@@ -1,14 +1,14 @@
 {
-  "name": "claude-timesheet",
+  "name": "punchcard",
   "owner": {
     "name": "Stanislav Zubrytskyi"
   },
-  "description": "Claude Code mods by Stanislav Zubrytskyi. Timesheet counts working time per project and produces client reports and CSV.",
+  "description": "Claude Code mods by Stanislav Zubrytskyi. Punchcard counts working time per project and produces client reports and CSV.",
   "plugins": [
     {
-      "name": "zubrytskyi-timesheet",
+      "name": "punchcard",
       "source": "./plugins/timesheet",
-      "description": "Zubrytskyi Timesheet tracks your working time per project across all Claude Code sessions: a pane, a status line, /hours, a client report and CSV."
+      "description": "Punchcard tracks your working time per project across all Claude Code sessions: a pane, a status line, /hours, a client report and CSV."
     }
   ]
 }

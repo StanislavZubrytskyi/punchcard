@@ -167,9 +167,9 @@ export const de: Messages = {
   thBillable: 'Abrechenbar',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: Der Datenordner „{path}“ wurde nicht übernommen (ein vollständiger Pfad oder ~/… ist nötig); die Daten werden in {fallback} gespeichert.',
-  noticeOldData: 'Timesheet: Frühere Daten bleiben in {old}, neue Daten werden in {current} gespeichert.',
-  noticeWriteFailed: 'Timesheet: In den Datenordner {path} konnte nicht geschrieben werden. Die Zeit wird nicht gespeichert; prüfen Sie, ob der Ordner existiert und beschreibbar ist.',
+  noticeDataDir: 'Punchcard: Der Datenordner „{path}“ wurde nicht übernommen (ein vollständiger Pfad oder ~/… ist nötig); die Daten werden in {fallback} gespeichert.',
+  noticeOldData: 'Punchcard: Frühere Daten bleiben in {old}, neue Daten werden in {current} gespeichert.',
+  noticeWriteFailed: 'Punchcard: In den Datenordner {path} konnte nicht geschrieben werden. Die Zeit wird nicht gespeichert; prüfen Sie, ob der Ordner existiert und beschreibbar ist.',
 
   // ---- CSV
   csvHeader: ['Datum', 'Projekt', 'Aufgabe', 'Phase', 'Typ', 'Beginn', 'Ende', 'Minuten', 'Sitzung'],

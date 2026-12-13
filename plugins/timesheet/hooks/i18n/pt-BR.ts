@@ -167,9 +167,9 @@ export const ptBR: Messages = {
   thBillable: 'Faturável',
 
   // ---- one-time notices
-  noticeDataDir: 'Timesheet: a pasta de dados “{path}” não foi usada (é preciso um caminho completo ou ~/…); os dados são gravados em {fallback}.',
-  noticeOldData: 'Timesheet: os dados anteriores ficam em {old}; os novos são gravados em {current}.',
-  noticeWriteFailed: 'Timesheet: não foi possível gravar na pasta de dados {path}. O tempo não está sendo salvo; verifique se a pasta existe e se é gravável.',
+  noticeDataDir: 'Punchcard: a pasta de dados “{path}” não foi usada (é preciso um caminho completo ou ~/…); os dados são gravados em {fallback}.',
+  noticeOldData: 'Punchcard: os dados anteriores ficam em {old}; os novos são gravados em {current}.',
+  noticeWriteFailed: 'Punchcard: não foi possível gravar na pasta de dados {path}. O tempo não está sendo salvo; verifique se a pasta existe e se é gravável.',
 
   // ---- CSV
   csvHeader: ['data', 'projeto', 'tarefa', 'etapa', 'tipo', 'início', 'fim', 'minutos', 'sessão'],

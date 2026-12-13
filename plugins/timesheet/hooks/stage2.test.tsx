@@ -3,7 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { dict, fmt, LANGS, textWidth, type Lang } from './i18n'
 import { MIN } from './model'
 
-// timesheet 1.0, stage 2: translations. English must hold no Cyrillic anywhere; German and
+// punchcard 1.0, stage 2: translations. English must hold no Cyrillic anywhere; German and
 // Japanese (long words, wide characters) must render and keep every figure column wide enough.
 
 const CYR = /[Ѐ-ӿ]/
@@ -59,11 +59,11 @@ const seedOthers = (home: string): Seeded => ({
   [`${home}/Documents/Timesheet/data/sessions/S3.json`]: other('S3', 'Parallel', T0 + 5 * 60_000, 20),
 })
 
-const PROJ = 'mcp__zubrytskyi-timesheet__timesheet_project'
-const PANE = { plugin: 'zubrytskyi-timesheet', component: 'Pane', requestId: 'zubrytskyi-timesheet', props: { title: 'Time', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} } } as const
+const PROJ = 'mcp__punchcard__timesheet_project'
+const PANE = { plugin: 'punchcard', component: 'Pane', requestId: 'punchcard', props: { title: 'Time', isFocused: false, bodyColumns: 62, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} } } as const
 const WIDGET = { ...PANE, props: { ...PANE.props, placement: 'widget' } } as const
 const row = (args: string, text: string, isErrored = false) =>
-  ({ plugin: 'zubrytskyi-timesheet', component: 'CommandOutput', requestId: `r-${args}`, props: { command: 'hours', args, text, isErrored } }) as const
+  ({ plugin: 'punchcard', component: 'CommandOutput', requestId: `r-${args}`, props: { command: 'hours', args, text, isErrored } }) as const
 
 const textsOf = async (ui: any) => (await ui.findAll({ type: 'Text' })).map((x: any) => String(x.text ?? x.props?.children ?? '')).join('\n')
 const svgsOf = async (ui: any) => (await ui.findAll({ type: 'Svg' })).map((x: any) => String(x.props.source)).join('\n')
@@ -166,7 +166,7 @@ test('en: pane in every state, widget card, status line, chat cards, reports, CS
   const overview = file('overview-2026-12.html')
   const client = file('shop-2026-12.html')
   const csv = file('2026-12.csv')
-  expect(overview).toContain('Timesheet: overview')
+  expect(overview).toContain('Punchcard: overview')
   expect(client).toContain('<html lang="en">')
   expect(client).toContain('<div class="brand">Acme Studio<small>Work report</small></div>')
   expect(csv).toContain('date,project,task,stage,type,start,end,minutes,session')
